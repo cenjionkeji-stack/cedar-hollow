@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#131e18">
+<title>杉林小屋 · Cedar Hollow</title>
+<meta name="description" content="在杉林、溪流与木屋之间漫游的交互式 3D 场景。">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="experience" data-mode="cinema" data-view="forest">
+<div id="world" aria-label="交互式森林小屋场景"></div>
+<div class="vignette" aria-hidden="true"></div>
+<header>
+ <div class="brand"><span class="mark" aria-hidden="true">♧</span><div>CEDAR HOLLOW<small>杉 林 小 屋</small></div></div>
+ <div class="utilities"><button id="sound" aria-label="背景音乐" aria-pressed="false" title="Sacred Play Secret Place · matryoshka">♬ <span>背景音乐</span></button><button id="full" aria-label="切换全屏" title="切换全屏">⛶ <span>全屏</span></button></div>
+</header>
+<audio id="music-track" preload="none" loop src="https://music.163.com/song/media/outer/url?id=501468000.mp3" hidden></audio>
+<div id="music-error" class="music-error" role="status" hidden>
+ <p>背景音乐暂时无法播放。</p>
+ <a href="https://music.163.com/song?id=501468000" target="_blank" rel="noopener noreferrer">在网易云音乐打开</a>
+</div>
+<section class="intro" aria-labelledby="title">
+ <div class="eyebrow"><i></i> 林间漫游</div>
+ <h1 id="title">杉林小屋</h1>
+ <p id="description">沿着溪岸，走进林深处的暖光。</p>
+ <button id="explore">走进小屋</button>
+</section>
+<aside class="readout" aria-live="polite"><div><i></i> <span id="weather">暮光 · 林间有雾</span></div><strong id="time">17:48</strong></aside>
+<div class="roam-tools" hidden>
+ <div class="movement" role="group" aria-label="触屏移动">
+  <button data-move="forward" aria-label="向前">↑</button>
+  <button data-move="left" aria-label="向左">←</button>
+  <button data-move="back" aria-label="向后">↓</button>
+  <button data-move="right" aria-label="向右">→</button>
+ </div>
+ <span class="reticle" aria-hidden="true"></span>
+</div>
+<footer>
+ <div class="controls" role="group" aria-label="光线与天气">
+  <button data-light="morning" aria-pressed="false">☀ <span>清晨</span></button>
+  <button data-light="dusk" aria-pressed="true">◐ <span>暮光</span></button>
+  <button data-light="night" aria-pressed="false">☾ <span>月夜</span></button>
+  <button id="mist" aria-pressed="true">≋ <span>薄雾</span></button>
+ </div>
+ <div class="hint" id="hint">拖动 360° 环绕 · 滚轮缩放</div>
+ <div class="controls" role="group" aria-label="镜头">
+  <button data-mode="cinema" aria-pressed="true">电影镜头</button>
+  <button data-mode="third" aria-pressed="false">第三人称</button>
+  <button data-mode="first" aria-pressed="false">第一人称</button>
+  <button id="reset" aria-label="重置镜头" title="重置镜头">↺</button>
+ </div>
+</footer>
+<div id="status" role="status">正在进入杉林…</div>
+</main>
+<script type="module" src="./scene.js"></script>
+</body>
+</html>
