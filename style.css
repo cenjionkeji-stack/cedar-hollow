@@ -1,0 +1,59 @@
+:root{color-scheme:dark;font-family:Inter,"Microsoft YaHei",sans-serif;color:#f3eddb;background:#18241e}
+*{box-sizing:border-box}body{margin:0}#experience{height:100svh;min-height:390px;position:relative;overflow:hidden;isolation:isolate}
+#world,.vignette{position:absolute;inset:0}#world{cursor:grab;touch-action:none}#world:active{cursor:grabbing}canvas{display:block;width:100%;height:100%}
+.vignette{pointer-events:none;background:linear-gradient(0deg,#090f0de8,transparent 25%,transparent 84%,#111a1596),linear-gradient(90deg,#07110f5c,transparent 39%),radial-gradient(ellipse at 60% 48%,transparent 48%,#0a14113b 100%)}
+header,footer{position:absolute;left:3.5%;right:3.5%;display:flex;justify-content:space-between;align-items:center;gap:12px}header{top:28px}footer{bottom:25px}
+.brand,.utilities,.controls{display:flex;align-items:center;gap:10px}.brand{font-size:13px;font-weight:650;letter-spacing:.24em}.brand small{display:block;font-size:.68rem;letter-spacing:.28em;margin-top:5px;color:#e2d8bd}.mark{display:grid;place-items:center;border:1px solid #e0d7ba76;width:42px;height:42px;border-radius:50%;font-size:25px;letter-spacing:0}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid transparent;background:transparent;border-radius:5px;transition:background .22s,color .22s;white-space:nowrap}button:hover{background:#f3eddb25}button:focus-visible{outline:2px solid #f5d899;outline-offset:3px}
+.utilities button,.controls button{min-height:38px;font-size:.875rem;padding:7px 11px}.utilities button,.controls{background:#111b17b9;border:1px solid #f2edda36;backdrop-filter:blur(9px);border-radius:8px}.controls{gap:3px;padding:4px}.controls [aria-pressed=true],.utilities [aria-pressed=true]{background:#eee3c9;color:#273029}.controls #mist{margin-left:4px}
+.music-error{position:absolute;z-index:2;right:3.5%;top:81px;max-width:93%;padding:12px;background:#15201aed;border:1px solid #f2edda4f;border-radius:8px}
+.music-error p{margin:0 0 6px;font-size:.9rem}
+.music-error a{color:#e8dbc0;font-size:.85rem;text-underline-offset:3px}
+.music-error a:focus-visible{outline:2px solid #f5d899;outline-offset:3px}
+@media(max-width:680px){.music-error{right:16px;top:61px}}
+.intro{position:absolute;left:5.5%;bottom:19%;max-width:90%;text-shadow:0 2px 24px #07100c}.eyebrow{display:flex;align-items:center;gap:12px;color:#ddc99f;letter-spacing:.27em;font-size:.75rem}.eyebrow i{width:26px;height:1px;background:#c7ae7d}
+h1{font:400 clamp(2.7rem,6vw,6.3rem)/1.12 "Songti SC","Noto Serif CJK SC",SimSun,serif;letter-spacing:.09em;margin:14px 0 12px}.intro p{color:#f0e7d3;font-size:1rem;margin:0 0 23px;letter-spacing:.08em}
+#explore{background:#e8dbc0;color:#242a20;padding:10px 16px;font-size:.9rem;box-shadow:0 2px 22px #12191140}#explore:hover{background:#fff0d2}#explore b{margin-left:12px;font-weight:400}
+.readout{position:absolute;right:4%;bottom:18%;text-align:right;text-shadow:0 2px 16px #000}.readout div{font-size:.8rem;color:#ded5bd;letter-spacing:.1em}.readout i{display:inline-block;width:5px;height:5px;background:#e7c17f;border-radius:50%;vertical-align:middle}.readout strong{font:400 2.6rem Georgia,serif;display:block;margin-top:5px}
+.hint{font-size:.78rem;color:#dfd7c3;text-align:center}.intro,.readout{transition:opacity .4s}#experience:not([data-view=forest]) h1{font-size:clamp(1.8rem,3.5vw,3.3rem)}
+#status{position:absolute;top:45%;left:50%;translate:-50% -50%;padding:14px 20px;background:#15201aed;border:1px solid #e0d7ba55;border-radius:6px;text-align:center;max-width:90%;pointer-events:none}#status[hidden]{display:none}
+@media(max-width:680px){header,footer{left:16px;right:16px}header{top:15px}footer{bottom:15px;flex-wrap:wrap;gap:7px}.controls button,.utilities button{padding:5px 8px;min-height:35px}.hint{display:none}.controls{flex:none}.intro{left:16px;bottom:22%}.readout{right:16px;bottom:22%}.readout strong{font-size:1.65rem}.readout div{font-size:.69rem}.utilities span{display:none}.intro p{font-size:.87rem;max-width:15em}}
+@media(max-width:440px){.readout{bottom:35%}.controls{flex:1;justify-content:center}.intro{bottom:24%}}
+@media(max-width:680px){
+ .readout{top:68px;bottom:auto}
+ .readout strong{font-size:1.55rem}
+ .intro{bottom:116px}
+ .intro .eyebrow{display:none}
+ .intro h1{font-size:clamp(2rem,7vw,3rem);margin:0 0 7px}
+ .intro p{margin-bottom:12px;max-width:none}
+ #explore{padding:7px 12px}
+ .vignette{background:linear-gradient(0deg,#090f0df5,transparent 43%,transparent 77%,#111a15c4)}
+}
+
+html,body{height:100%;overflow:hidden}
+#experience[data-mode=cinema] .intro{bottom:15%}
+#experience[data-mode=cinema] .readout{bottom:15%}
+#experience[data-mode=cinema] h1{font-size:clamp(2rem,4.6vw,4.8rem)}
+#experience[data-view=inside] h1{font-size:clamp(1.7rem,3.6vw,3.4rem)}
+#experience[data-mode=first] .intro,#experience[data-mode=third] .intro{display:none}
+#experience[data-mode=first] .readout,#experience[data-mode=third] .readout{bottom:auto;top:78px}
+#experience[data-mode=first] .vignette,#experience[data-mode=third] .vignette{background:linear-gradient(0deg,#080f0cce,transparent 21%,transparent 84%,#080f0c8c)}
+.roam-tools[hidden]{display:none}
+.reticle{position:absolute;left:50%;top:50%;width:5px;height:5px;border:1px solid #f0e1bfac;border-radius:50%;pointer-events:none;display:none}
+#experience[data-mode=first] .reticle{display:block}
+.movement{display:none;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:4px;position:absolute;left:5%;bottom:105px;touch-action:none;user-select:none}
+.movement button{background:#111b17c9;border-color:#f2edda4f;touch-action:none;font-size:1.15rem}
+.movement button:active,.movement button[data-active]{background:#eee3c9;color:#273029}
+.movement button:first-child{grid-column:2;grid-row:1}
+.movement button:nth-child(2){grid-column:1;grid-row:2}
+.movement button:nth-child(3){grid-column:2;grid-row:2}
+.movement button:nth-child(4){grid-column:3;grid-row:2}
+@media(pointer:coarse),(max-width:680px){.movement{display:grid}}
+@media(max-width:680px){
+ footer{gap:6px}.controls{flex:1 1 auto;justify-content:center}
+ #experience[data-mode=cinema] .intro{bottom:119px}
+ #experience[data-mode=cinema] .readout{top:68px;bottom:auto}
+ #experience[data-mode=first] .readout,#experience[data-mode=third] .readout{top:68px}
+ #experience[data-mode=cinema] h1{font-size:clamp(1.8rem,6.5vw,2.7rem)}
+ .movement{bottom:116px}
+}
